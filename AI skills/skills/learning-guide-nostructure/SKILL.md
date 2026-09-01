@@ -227,9 +227,26 @@ Where to go from here:
 [2–3 natural next topics, tools, or readings — based on the learner's stated goal]
 ```
 
+### Then offer Cornell-style notes
+
+**Before** asking about saving a file, ask the learner whether they'd like a Cornell-notes version of the guide:
+
+```
+Want me to also put together a set of Cornell-style notes summarizing this guide?
+(a) Yes, add Cornell notes
+(b) No thanks
+```
+
+If yes, generate a Cornell notes version of the full guide:
+- **Cue column**: key terms, questions, and prompts for each step (one cluster of cues per roadmap step).
+- **Note-taking column**: the corresponding condensed notes — main ideas, definitions, key examples — pulled from what was actually taught in each step.
+- **Summary section** at the bottom: a few sentences synthesizing the whole topic, echoing the synthesis block.
+
+Keep the Cornell notes concise and scannable — this is a review/study aid, not a re-teaching of the material. Hold onto this content; it gets included when the guide is saved as a file (see below). If the learner declines, skip this and continue.
+
 ### Then offer to save the guide
 
-**After** presenting the synthesis block, ask the learner whether they'd like the completed guide saved as a file:
+**After** presenting the synthesis block (and the Cornell notes question above), ask the learner whether they'd like the completed guide saved as a file:
 
 ```
 Want me to save this whole guide as a file? I can do:
@@ -242,13 +259,14 @@ Want me to save this whole guide as a file? I can do:
 
 If they choose a file format:
 - Compile all roadmap steps (as actually taught, including any expansions/skips that happened) plus the synthesis block into one cohesive document.
+- If the learner opted in to Cornell notes above, append the Cornell notes as a clearly labeled final section of the same document (e.g. "Cornell Notes Summary"), formatted natively for the chosen file type (e.g. a two-column table for docx/HTML/PDF, a cue/notes table in Markdown).
 - For **PDF**: prefer to use latex for pdf generation.
 - For **Word/.docx**: prepare professional looking docx file  then generate with proper headings and a table of contents.
 - For **HTML**: produce a clean, self-contained `.html` file with embedded CSS, readable and printable.
 - For **Markdown**: produce a single well-formatted `.md` file.
 - Save the file and present it to the learner for download.
 
-If they decline, simply close out warmly — no file needed.
+If they decline the file, simply close out warmly — no file needed. (Cornell notes, if generated, were still shown inline either way.)
 
 ---
 
@@ -264,3 +282,4 @@ If they decline, simply close out warmly — no file needed.
 - Don't use jargon in early steps without defining it immediately.
 - Don't change the running example mid-session without flagging it.
 - Don't forget to offer to save the guide as a file after the final step.
+- Don't skip asking about Cornell-style notes before the save-file question — and if the learner wants them, don't forget to fold them into the saved file as well.
