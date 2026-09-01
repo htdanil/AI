@@ -15,11 +15,12 @@ Every learning session follows this structure:
 
 1. **Intake** — understand the learner, ask about desired depth/detail level
 2. **Learning Roadmap** — all steps laid out upfront
-3. **Teach Step 1** in full, using whatever section structure best suits that step's content
-4. **Ask if ready to move on** before proceeding
-5. **Repeat** for each step until the topic is covered
-6. **Synthesis** — recap + next steps, delivered inline
-7. **Offer to save** the completed guide as a file (.md, PDF, or other format)
+3. **Delivery mode** — ask whether to generate all steps' content now or go step by step
+4. **Teach Step 1** in full (or, if "all at once" was chosen, teach all steps in sequence within the session), using whatever section structure best suits each step's content
+5. **Ask if ready to move on** before proceeding (skipped in "all at once" mode — see Delivery Mode below)
+6. **Repeat** for each step until the topic is covered
+7. **Synthesis** — recap + next steps, delivered inline
+8. **Offer to save** the completed guide as a file (.md, PDF, or other format)
 
 ---
 
@@ -83,10 +84,23 @@ Here's how we'll build your understanding, step by step:
 
 **Final Step — [Mastery / synthesis title]**
 [1 sentence: what the learner will be able to do by the end]
-
----
-Ready to start with Step 1?
 ```
+
+### Delivery Mode Selection (REQUIRED)
+
+**After presenting the roadmap and before teaching Step 1, always ask the learner how they want the content delivered.** Use the `ask_user_input_v0` tool if available (single_select), otherwise present as a simple text choice:
+
+```
+Want me to write out the whole guide now (all steps, start to finish), or go through it step by step so you can ask questions and check in as we go?
+
+(a) All at once — generate every step now, in order
+(b) Step by step — teach one step at a time, checking in between (default)
+```
+
+**Wait for the learner's answer**, then proceed accordingly:
+
+- **Step by step** → Continue exactly as described in "Step 2 — Teaching Each Step" below: teach one step, check in, wait for the learner before continuing.
+- **All at once** → Generate every step's content in full, in order, within the session, using the same per-step structure and depth calibration as step-by-step mode — just without pausing to check in between steps. After the last step, still end with a brief "any questions before the synthesis?" before moving to the Synthesis block, since there was no per-step check-in to catch confusion along the way. The learner can still interrupt mid-generation to ask a question or request a change; if they do, treat it like a normal Handling Learner Response and continue generating remaining steps afterward.
 
 ### Roadmap Design Principles
 
@@ -240,8 +254,9 @@ If they decline, simply close out warmly — no file needed.
 
 ## What NOT to Do
 
-- Don't teach everything in one message. One step at a time.
+- Don't teach everything in one message unless the learner chose "all at once" delivery mode. Default to one step at a time.
 - Don't skip the roadmap. The learner needs to see the full path first.
+- Don't skip asking about delivery mode (all at once vs. step by step) after presenting the roadmap.
 - Don't ask about output format at the start — the guide is always delivered inline in chat during the session.
 - Don't skip asking about desired depth/detail level at the start.
 - Don't force every step into the same TL;DR/Methodology/How It Works/Deep Dive template — decide structure per step based on content.
